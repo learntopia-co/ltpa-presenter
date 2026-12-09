@@ -39,6 +39,7 @@ function PresenterApp() {
 
   const fileInputRef = useRef<HTMLInputElement>(null)
   const audienceRef = useRef<Window | null>(null)
+  const lastLoadRef = useRef<{ signature: string; at: number } | null>(null)
   const busRef = useRef<Bus | null>(null)
   if (!busRef.current) busRef.current = createBus()
 
@@ -194,6 +195,13 @@ function PresenterApp() {
         toast('HTML(.html · .htm) 파일만 열 수 있어요.', 'warn')
         return
       }
+      // A file input can emit change twice (value reset) — ignore the repeat.
+      const signature = `${file.name}:${file.size}:${file.lastModified}`
+      const now = Date.now()
+      if (lastLoadRef.current && lastLoadRef.current.signature === signature && now - lastLoadRef.current.at < 1500) {
+        return
+      }
+      lastLoadRef.current = { signature, at: now }
       setLoading(true)
       try {
         const text = await file.text()

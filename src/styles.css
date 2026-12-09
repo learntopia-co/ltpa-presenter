@@ -3,6 +3,7 @@
    ============================================================ */
 
 :root {
+  --panel-w: 344px;
   --bg: #0b0f14;
   --bg-2: #0f151d;
   --panel: #111925;
@@ -661,7 +662,7 @@ button {
 /* ---------------------------------------------------------- presenter panel */
 
 .panel {
-  width: 344px;
+  width: var(--panel-w);
   flex: none;
   min-height: 0;
   display: flex;
@@ -1054,7 +1055,11 @@ button {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: min(420px, 90vw);
+  max-width: min(380px, 90vw);
+}
+
+.app[data-mode='present'] .toasts {
+  right: calc(var(--panel-w) + 16px);
 }
 
 .toast {
@@ -1228,11 +1233,14 @@ button {
 /* ---------------------------------------------------------- responsive */
 
 @media (max-width: 1180px) {
+  :root {
+    --panel-w: 312px;
+  }
   .deck-chip {
     display: none;
   }
   .panel {
-    width: 312px;
+    width: var(--panel-w);
   }
 }
 
@@ -1246,6 +1254,9 @@ button {
 }
 
 @media (max-width: 860px) {
+  :root {
+    --panel-w: 0px;
+  }
   .workspace {
     flex-direction: column;
   }
